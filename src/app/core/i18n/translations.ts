@@ -1,6 +1,9 @@
 // Source text is the key so existing labels and API status values stay unchanged.
 export const normalizeText = (value: string): string => value.trim().replace(/\s+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const rows = `
+Ex.: Centro|E.g.: Downtown|Ej.: Centro
+Ex.: Secretaria Municipal de Obras|E.g.: Municipal Public Works Department|Ej.: Secretaría Municipal de Obras
+Ex.: Coordenador de atendimento|E.g.: Service coordinator|Ej.: Coordinador de atención
 Evidências e solicitações|Evidence and submissions|Evidencias y solicitudes
 Aguardando análise do criador|Awaiting creator review|Pendiente de revisión del creador
 Rejeitada pelo criador|Rejected by the creator|Rechazada por el creador
