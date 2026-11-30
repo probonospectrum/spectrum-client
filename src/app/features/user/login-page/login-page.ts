@@ -346,7 +346,7 @@ export class LoginPage implements OnInit {
         error: (error: unknown) => {
           this.showAlert(
             'error',
-            'Cadastro nao realizado',
+            'Cadastro não realizado',
             this.getErrorMessage(error, 'Verifique os dados informados e tente novamente.'),
           );
         },
@@ -477,7 +477,7 @@ export class LoginPage implements OnInit {
 
   private getErrorMessage(error: unknown, fallback: string): string {
     if (error instanceof Error && error.name === 'TimeoutError') {
-      return 'O servidor demorou para responder. Tente novamente em alguns instantes.';
+      return 'O servidor demorou para responder. Aguarde alguns instantes e tente novamente.';
     }
 
     if (!(error instanceof HttpErrorResponse)) {
