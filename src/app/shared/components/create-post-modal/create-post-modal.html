@@ -132,7 +132,7 @@
       </label>
       <label class="create-post-modal__field">
         <span class="create-post-modal__label">{{ 'Bairro (opcional)' | translate }}</span>
-        <input class="create-post-modal__input" [(ngModel)]="neighborhood" (ngModelChange)="refreshNearbyOccurrences()" maxlength="100" />
+        <input class="create-post-modal__input" [(ngModel)]="neighborhood" (ngModelChange)="refreshNearbyOccurrences()" maxlength="100" [placeholder]="'Ex.: Centro' | translate" />
       </label>
       @if (locationErrorMessage) {
         <div class="create-post-modal__location-warning" role="alert">
