@@ -305,3 +305,26 @@
   text-decoration: underline;
   justify-self: start;
 }
+
+.community-terms-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--spectrum-text-secondary);
+  font: 400 13px/1.6 var(--spectrum-font);
+}
+.community-terms-choice > input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--spectrum-action);
+  cursor: pointer;
+}
+.community-terms-choice > input:focus-visible {
+  outline: 2px solid var(--spectrum-focus);
+  outline-offset: 3px;
+}
+.community-terms-choice label { cursor: pointer; }
+.community-terms-choice small { margin-left: 5px; color: var(--spectrum-text-muted); font: inherit; }
+.community-terms-choice .community-terms-link { color: var(--spectrum-action); font: inherit; font-weight: 600; }

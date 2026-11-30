@@ -174,12 +174,17 @@
           [error]="(fieldError('register', 'cityUser')) | translate"
         />
 
-        <button class="auth-link community-terms-link" type="button" (click)="openCommunityTerms()">
-          Leia os termos e as diretrizes da comunidade e aproveite o Spectrum ao máximo.
-        </button>
-        @if (acceptedCommunityTerms()) {
-          <small role="status">Termos aceitos.</small>
-        }
+        <div class="community-terms-choice">
+          <input id="registration-community-terms" type="checkbox"
+            [checked]="acceptedCommunityTerms()"
+            aria-labelledby="registration-community-terms-label"
+            (click)="$event.preventDefault(); openCommunityTerms()" />
+          <span id="registration-community-terms-label">
+            <label for="registration-community-terms">{{ 'Li e concordo com os' | translate }}&nbsp;</label>
+            <button class="auth-link community-terms-link" type="button" (click)="openCommunityTerms()">{{ 'termos de uso' | translate }}</button>
+            <small>{{ '(opcional)' | translate }}</small>
+          </span>
+        </div>
 
         <div class="auth-actions">
           <button class="auth-link" type="button" (click)="goToPreviousRegisterStep()">
