@@ -1,6 +1,9 @@
 // Source text is the key so existing labels and API status values stay unchanged.
 export const normalizeText = (value: string): string => value.trim().replace(/\s+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const rows = `
+Li e concordo com os|I have read and agree to the|He leído y acepto los
+termos de uso|terms of use|términos de uso
+(opcional)|(optional)|(opcional)
 Ex.: Centro|E.g.: Downtown|Ej.: Centro
 Ex.: Secretaria Municipal de Obras|E.g.: Municipal Public Works Department|Ej.: Secretaría Municipal de Obras
 Ex.: Coordenador de atendimento|E.g.: Service coordinator|Ej.: Coordinador de atención

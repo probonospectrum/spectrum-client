@@ -5,6 +5,7 @@ import { OAuthService } from 'angular-oauth2-oidc';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { AuthApiService } from '../../../core/services/authApi/auth-api.service';
+import { CommunityTermsService } from '../../../core/services/user/community-terms.service';
 import { GoogleAuthService } from '../../../core/services/user/google-auth.service';
 
 import { CityService } from '../../../core/services/city/city.service';
@@ -64,6 +65,34 @@ describe('LoginPage', () => {
     fixture = TestBed.createComponent(LoginPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
+  });
+
+  it.each(['CITIZEN', 'PUBLIC_AGENCY'] as const)('shows optional terms and keeps the existing modal acceptance flow for %s', async (type) => {
+    component.chooseAccountType(type);
+    component.mode.set('register');
+    component.registerStep.set(2);
+    await fixture.whenStable();
+    const checkbox = fixture.nativeElement.querySelector('#registration-community-terms') as HTMLInputElement;
+    const terms = TestBed.inject(CommunityTermsService);
+    expect(checkbox.checked).toBe(false);
+    expect(checkbox.required).toBe(false);
+    expect(fixture.nativeElement.querySelector('.community-terms-choice').textContent).toContain('(opcional)');
+    fixture.nativeElement.querySelector('.community-terms-link').click();
+    await fixture.whenStable();
+    expect(terms.prompt()).not.toBeNull();
+    expect(component.acceptedCommunityTerms()).toBe(false);
+    await terms.prompt()!.accept();
+    terms.prompt.set(null);
+    await fixture.whenStable();
+    expect(checkbox.checked).toBe(true);
+    checkbox.click();
+    await fixture.whenStable();
+    expect(terms.prompt()).not.toBeNull();
+    expect(component.acceptedCommunityTerms()).toBe(true);
+    terms.prompt()!.refuse();
+    terms.prompt.set(null);
+    await fixture.whenStable();
+    expect(checkbox.checked).toBe(false);
   });
 
   it('should create', () => {
