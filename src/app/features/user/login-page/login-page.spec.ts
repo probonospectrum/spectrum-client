@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ActivatedRoute, provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
+import { Select } from 'primeng/select';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
@@ -67,6 +69,11 @@ describe('LoginPage', () => {
     await fixture.whenStable();
   });
 
+  afterEach(() => {
+    fixture.destroy();
+    vi.unstubAllGlobals();
+  });
+
   it.each(['CITIZEN', 'PUBLIC_AGENCY'] as const)('shows optional terms and keeps the existing modal acceptance flow for %s', async (type) => {
     component.chooseAccountType(type);
     component.mode.set('register');
@@ -93,6 +100,46 @@ describe('LoginPage', () => {
     terms.prompt.set(null);
     await fixture.whenStable();
     expect(checkbox.checked).toBe(false);
+  });
+
+  it('filters states and their municipalities as the user types without accents', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const findCities = vi.spyOn(TestBed.inject(CityService), 'findCitiesByState').mockReturnValue(
+      of([{ id: 1, nome: 'São José dos Campos' }, { id: 2, nome: 'Campinas' }]),
+    );
+    component.states.set([
+      { id: 35, nome: 'São Paulo', sigla: 'SP' },
+      { id: 33, nome: 'Rio de Janeiro', sigla: 'RJ' },
+    ]);
+    component.mode.set('register');
+    component.registerStep.set(2);
+    await fixture.whenStable();
+
+    const [state, city] = fixture.debugElement.queryAll(By.directive(Select));
+    expect(city.componentInstance.disabled()).toBe(true);
+
+    async function search(select: typeof state, term: string): Promise<HTMLElement[]> {
+      select.componentInstance.show();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const input = select.nativeElement.querySelector('input') as HTMLInputElement;
+      input.value = term;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+      return Array.from(select.nativeElement.querySelectorAll('[role="option"]'));
+    }
+
+    const states = await search(state, 'sao');
+    expect(states.map((option) => option.textContent?.trim())).toEqual(['São Paulo - SP']);
+    states[0].click();
+    await fixture.whenStable();
+    expect(findCities).toHaveBeenCalledWith('35');
+
+    const cities = await search(city, 'jose');
+    expect(cities.map((option) => option.textContent?.trim())).toEqual(['São José dos Campos']);
+    cities[0].click();
+    await fixture.whenStable();
+    expect(component.registerForm.controls.cityUser.value).toBe('São José dos Campos - SP');
   });
 
   it('should create', () => {

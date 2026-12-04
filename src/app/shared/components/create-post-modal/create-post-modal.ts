@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
+  computed,
   DestroyRef,
   EventEmitter,
   HostListener,
@@ -35,6 +36,7 @@ import {
   SpectrumPost,
 } from '../../../core/services/posts/post.service';
 import { LoggedUser } from '../../../core/services/user/user.service';
+import { SpectrumSelect } from '../select/select';
 import { LoadingIndicator } from '../loading-indicator/loading-indicator';
 
 import { IMPORTANCE_GUIDANCE } from '../../../core/services/posts/occurrence-flow';
@@ -46,7 +48,7 @@ interface SelectedEvidence {
 
 @Component({
   selector: 'app-create-post-modal',
-  imports: [TranslatePipe, UserAvatar, CommonModule, FormsModule, LoadingIndicator],
+  imports: [TranslatePipe, UserAvatar, CommonModule, FormsModule, LoadingIndicator, SpectrumSelect],
   templateUrl: './create-post-modal.html',
   styleUrl: './create-post-modal.scss',
 })
@@ -175,6 +177,14 @@ export class CreatePostModal implements OnChanges {
   selectedStateId = '';
   selectedCityId = '';
   states = signal<BrazilState[]>([]);
+  readonly stateOptions = computed(() => this.states().map(({ id, nome, sigla }) => ({
+    value: String(id),
+    label: `${nome} - ${sigla}`,
+  })));
+  readonly cityOptions = computed(() => this.cities().map(({ id, nome }) => ({
+    value: String(id),
+    label: nome,
+  })));
   cities = signal<BrazilCity[]>([]);
   isLoadingStates = signal(false);
   isLoadingCities = signal(false);

@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Select } from 'primeng/select';
 import { of, Subject } from 'rxjs';
 import { CreatePostModal } from './create-post-modal';
 import {
@@ -63,6 +65,35 @@ describe('Optional regional agency selection', () => {
     modal.selectedCategory = 'INFRAESTRUTURA';
     return { fixture, modal };
   }
+  it.each([
+    [0, 'Buscar estado', 'sao', 'São Paulo - SP'],
+    [1, 'Buscar cidade', 'camp', 'Campinas'],
+  ])('shows an editable location search in selector %i', async (index, placeholder, term, match) => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const { fixture } = setup();
+    try {
+      await fixture.whenStable();
+      const selector = fixture.debugElement.queryAll(By.directive(Select))[index];
+      selector.componentInstance.show();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const input = document.body.querySelector<HTMLInputElement>(`input[placeholder="${placeholder}"]`)!;
+      expect(input).toBeTruthy();
+      input.value = term;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+
+      expect(input.value).toBe(term);
+      const options = document.body.querySelectorAll('[role="option"]');
+      expect(Array.from(options, (option) => option.textContent?.trim())).toEqual([match]);
+    } finally {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      fixture.destroy();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it.each(['title', 'description'])('blocks an offensive %s before publishing and allows a corrected submission', field => {
     const { fixture, modal } = setup();
     if (field === 'title') modal.problemTitle = 'Seu idiota'; else modal.newPostContent = 'VOCÊ É UM OTÁRIO';
