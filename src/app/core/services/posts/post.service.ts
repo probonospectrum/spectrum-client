@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, tap, throwError, switchMap, shareReplay } from 'rxjs';
 import { API_BASE_URL } from '../../constants/api-routes';
-import { canProposeAgencyResolution, representsOccurrenceAgency, occurrenceStage, OCCURRENCE_STATUS_DETAILS } from './occurrence-flow';
+import {canProposeAgencyResolution, representsOccurrenceAgency, occurrenceStage, occurrenceStatusLabel } from './occurrence-flow';
 import { LoggedUser, UserService } from '../user/user.service';
 
 export type OccurrenceStatus =
@@ -1347,7 +1347,7 @@ export class PostService {
   }
 
   getStatusLabel(status: OccurrenceStatus): string {
-    return OCCURRENCE_STATUS_DETAILS[status] ?? status;
+    return occurrenceStatusLabel(status);
   }
 
   getImportanceLabel(importance: OccurrenceImportance): string {

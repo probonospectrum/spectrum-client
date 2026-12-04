@@ -4,7 +4,7 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { API_BASE_URL } from '../../constants/api-routes';
 import { firstValueFrom } from 'rxjs';
 import { PostService, SpectrumPost } from './post.service';
-import { occurrenceStage } from './occurrence-flow';
+import { occurrenceStage, occurrenceEventLabel, occurrenceStatusLabel } from './occurrence-flow';
 import { LoggedUser } from '../user/user.service';
 
 const citizen: LoggedUser = { _id: 'citizen', nickname: 'citizen', name: 'Moradora', email: 'test@example.com', birthDate: '1990-01-01', occurrenceRole: 'USER' };
@@ -156,4 +156,23 @@ describe('Occurrence lifecycle', () => {
     });
   });
 
+});
+
+
+describe('Occurrence presentation labels', () => {
+  it.each([
+    ['RESOLUCAO_VOTADA', 'Voto na resolução registrado'],
+    ['ocorrencia_em_analise', 'Ocorrência em análise'],
+    [' ANALISE_INICIADA ', 'Análise iniciada'],
+    ['EVIDENCE_ADDED', 'Nova evidência'],
+    ['OCCURRENCE_CREATED', 'Ocorrência criada'],
+    ['EVENTO_TECNICO_DESCONHECIDO', 'Ocorrência atualizada'],
+  ])('presents %s as readable text', (code, label) => {
+    expect(occurrenceEventLabel(code)).toBe(label);
+  });
+  it('formats status codes without returning unknown internal identifiers', () => {
+    expect(occurrenceStatusLabel('resolucao_em_analise')).toBe('Resolução em análise');
+    expect(occurrenceStatusLabel('STATUS_TECNICO_DESCONHECIDO')).toBe('Situação não informada');
+    expect(occurrenceStatusLabel(null)).toBe('Situação não informada');
+  });
 });

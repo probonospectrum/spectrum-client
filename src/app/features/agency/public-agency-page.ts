@@ -6,7 +6,7 @@ import { PublicAgencyService, AgencyStatus } from '../../core/services/user/publ
 import { UserService } from '../../core/services/user/user.service';
 import { SocialShell } from '../../shared/components/social-shell/social-shell';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { OCCURRENCE_STATUS_DETAILS } from '../../core/services/posts/occurrence-flow';
+import { occurrenceStatusLabel } from '../../core/services/posts/occurrence-flow';
 import { OccurrenceStatus } from '../../core/services/posts/post.service';
 @Component({
   selector: 'app-public-agency-page',
@@ -49,7 +49,7 @@ export class PublicAgencyPage {
     );
   }
   occurrenceLabel(value: string) {
-    return OCCURRENCE_STATUS_DETAILS[value as OccurrenceStatus] || value;
+    return occurrenceStatusLabel(value);
   }
   refresh() {
     if (this.busy()) return;

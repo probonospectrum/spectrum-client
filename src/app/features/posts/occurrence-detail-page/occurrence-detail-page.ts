@@ -26,7 +26,7 @@ import { LoadingIndicator } from '../../../shared/components/loading-indicator/l
 import { SocialShell } from '../../../shared/components/social-shell/social-shell';
 import { MediaLightbox } from '../../../shared/components/media-lightbox/media-lightbox';
 
-import { canProposeAgencyResolution, occurrenceStage, OCCURRENCE_STATUS_DETAILS, representsOccurrenceAgency } from '../../../core/services/posts/occurrence-flow';
+import {canProposeAgencyResolution, occurrenceStage, representsOccurrenceAgency, occurrenceEventLabel, occurrenceStatusLabel } from '../../../core/services/posts/occurrence-flow';
 
 type ActionPanel =
   | 'agencyProgress'
@@ -1037,7 +1037,7 @@ export class OccurrenceDetailPage implements OnInit {
   }
 
   get statusDetail(): string {
-    return this.occurrence ? OCCURRENCE_STATUS_DETAILS[this.occurrence.status] : '';
+    return this.occurrence ? occurrenceStatusLabel(this.occurrence.status) : '';
   }
 
   formatCategory(): string {
@@ -1049,36 +1049,7 @@ export class OccurrenceDetailPage implements OnInit {
   }
 
   formatEvent(eventType: OccurrenceEventType): string {
-    const labels: Record<OccurrenceEventType, string> = {
-      ANALISE_DE_COMPETENCIA_INICIADA: 'Análise de competência iniciada',
-      MODERACAO_NECESSARIA: 'Análise da moderação necessária',
-      OCORRENCIA_REENVIADA: 'Ocorrência reenviada',
-      RESPOSTA_CLASSIFICADA: 'Resposta analisada pela moderação',
-      OCORRENCIA_CRIADA: 'Ocorrência criada',
-      OCCURRENCE_UPDATED: 'Ocorrência atualizada',
-      COMMENT_ADDED: 'Comentário adicionado',
-      COMMENT_EDITED: 'Comentário editado',
-      COMMENT_REMOVED: 'Comentário removido',
-      EVIDENCIA_ADICIONADA: 'Nova evidência',
-      EVIDENCIA_ACEITA: 'Evidência aceita',
-      EVIDENCIA_REJEITADA: 'Evidência rejeitada',
-      OCORRENCIA_CONFIRMADA: 'Também identificado',
-      ORGAO_RESPONSAVEL_IDENTIFICADO: 'Órgão responsável identificado',
-      ORGAO_RESPONSAVEL_SUGERIDO: 'Órgão responsável sugerido',
-      AGENCY_NOT_IDENTIFIED: 'Órgão não identificado',
-      OCORRENCIA_ENCAMINHADA: 'Ocorrência encaminhada',
-      ENCAMINHAMENTO_FALHOU: 'Encaminhamento falhou',
-      FORWARDING_RESPONSE_REGISTERED: 'Resposta do órgão registrada',
-      PROTOCOL_REGISTERED: 'Protocolo recebido',
-      ANALISE_INICIADA: 'Análise iniciada',
-      RESOLUCAO_INFORMADA: 'Resolução informada',
-      OCORRENCIA_RESOLVIDA: 'Ocorrência resolvida',
-      RESOLUCAO_CONTESTADA: 'Resolução contestada',
-      OCORRENCIA_REABERTA: 'Ocorrência reaberta',
-      MODERATION_APPLIED: 'Moderação registrada',
-    };
-
-    return labels[eventType];
+    return occurrenceEventLabel(eventType);
   }
 
   statusLabel(status = this.occurrence?.status): string {

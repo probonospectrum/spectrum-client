@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgencyInboxService } from '../../../core/services/user/agency-inbox.service';
-import { OCCURRENCE_STATUS_DETAILS } from '../../../core/services/posts/occurrence-flow';
+import { occurrenceStatusLabel } from '../../../core/services/posts/occurrence-flow';
 import { OccurrenceStatus } from '../../../core/services/posts/post.service';
 
 @Component({
@@ -51,6 +51,6 @@ import { OccurrenceStatus } from '../../../core/services/posts/post.service';
 export class AgencyInboxSidebar {
   readonly inbox = inject(AgencyInboxService);
   label(status: string) {
-    return OCCURRENCE_STATUS_DETAILS[status as OccurrenceStatus] || status;
+    return occurrenceStatusLabel(status);
   }
 }

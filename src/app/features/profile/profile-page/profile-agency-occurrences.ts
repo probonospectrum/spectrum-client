@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { EMPTY, Subject, catchError, debounceTime, distinctUntilChanged, exhaustMap, finalize, startWith, switchMap, tap, timeout } from 'rxjs';
 import { LocalizedDatePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { OCCURRENCE_STATUS_DETAILS } from '../../../core/services/posts/occurrence-flow';
+import { occurrenceStatusLabel } from '../../../core/services/posts/occurrence-flow';
 import { OccurrenceStatus } from '../../../core/services/posts/post.service';
 import { AgencyInboxItem, AgencyOccurrenceSummary, PublicAgencyService } from '../../../core/services/user/public-agency.service';
 
@@ -91,6 +91,6 @@ export class ProfileAgencyOccurrences {
   }
 
   statusLabel(status: string): string {
-    return OCCURRENCE_STATUS_DETAILS[status as OccurrenceStatus] ?? status;
+    return occurrenceStatusLabel(status);
   }
 }

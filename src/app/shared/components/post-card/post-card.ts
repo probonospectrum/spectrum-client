@@ -1,7 +1,7 @@
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { LocalizedDatePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UserAvatar } from '../user-avatar/user-avatar';
-import { occurrenceStage, OCCURRENCE_STATUS_DETAILS } from '../../../core/services/posts/occurrence-flow';
+import {occurrenceStage, occurrenceEventLabel, occurrenceStatusLabel } from '../../../core/services/posts/occurrence-flow';
 import { CommonModule } from '@angular/common';
 import {
   Component,
@@ -102,7 +102,7 @@ export class PostCard implements OnChanges, OnDestroy {
   }
 
   get statusDetail(): string {
-    return OCCURRENCE_STATUS_DETAILS[this.post.status];
+    return occurrenceStatusLabel(this.post.status);
   }
 
   get primaryImage(): string | undefined {
@@ -316,40 +316,7 @@ export class PostCard implements OnChanges, OnDestroy {
   }
 
   formatHistoryEvent(eventType: string): string {
-    const labels: Record<string, string> = {
-      OCORRENCIA_CRIADA: 'Ocorrencia criada',
-      OCCURRENCE_CREATED: 'Ocorrencia criada',
-      OCCURRENCE_UPDATED: 'Ocorrencia atualizada',
-      COMMENT_ADDED: 'Comentario adicionado',
-      COMMENT_EDITED: 'Comentario editado',
-      COMMENT_REMOVED: 'Comentario removido',
-      EVIDENCIA_ADICIONADA: 'Evidencia adicionada',
-      EVIDENCE_ADDED: 'Evidencia adicionada',
-      OCORRENCIA_CONFIRMADA: 'Tambem identificado',
-      OCCURRENCE_CONFIRMED: 'Tambem identificado',
-      ORGAO_RESPONSAVEL_IDENTIFICADO: 'Orgao identificado',
-      AGENCY_IDENTIFIED: 'Orgao identificado',
-      AGENCY_NOT_IDENTIFIED: 'Sem orgao identificado',
-      OCORRENCIA_ENCAMINHADA: 'Encaminhamento registrado',
-      FORWARDING_REGISTERED: 'Encaminhamento registrado',
-      ENCAMINHAMENTO_FALHOU: 'Encaminhamento falhou',
-      FORWARDING_FAILED: 'Encaminhamento falhou',
-      FORWARDING_RESPONSE_REGISTERED: 'Resposta registrada',
-      PROTOCOL_REGISTERED: 'Protocolo recebido',
-      ANALISE_INICIADA: 'Analise iniciada',
-      ANALYSIS_STARTED: 'Analise iniciada',
-      RESOLUCAO_INFORMADA: 'Resolucao informada',
-      RESOLUTION_INFORMED: 'Resolucao informada',
-      OCORRENCIA_RESOLVIDA: 'Resolucao confirmada',
-      RESOLUTION_CONFIRMED: 'Resolucao confirmada',
-      RESOLUCAO_CONTESTADA: 'Resolucao contestada',
-      RESOLUTION_CONTESTED: 'Resolucao contestada',
-      OCORRENCIA_REABERTA: 'Ocorrencia reaberta',
-      OCCURRENCE_REOPENED: 'Ocorrencia reaberta',
-      MODERATION_APPLIED: 'Moderacao registrada',
-    };
-
-    return labels[eventType] ?? eventType;
+    return occurrenceEventLabel(eventType);
   }
 
   formatHistoryDate(date: string): string {

@@ -1,6 +1,12 @@
 // Source text is the key so existing labels and API status values stay unchanged.
 export const normalizeText = (value: string): string => value.trim().replace(/\s+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const rows = `
+Resolução em análise|Resolution under review|Resolución en análisis
+Evidência aceita|Evidence accepted|Evidencia aceptada
+Evidência rejeitada|Evidence rejected|Evidencia rechazada
+Voto na resolução registrado|Resolution vote recorded|Voto sobre la resolución registrado
+Ocorrência em análise|Issue under review|Incidencia en análisis
+Situação não informada|Status not provided|Estado no informado
 Li e concordo com os|I have read and agree to the|He leído y acepto los
 termos de uso|terms of use|términos de uso
 (opcional)|(optional)|(opcional)

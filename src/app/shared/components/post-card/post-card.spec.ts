@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { PostCard } from './post-card';
-import { PostService, SpectrumComment, SpectrumPost } from '../../../core/services/posts/post.service';
+import { PostService, SpectrumComment, SpectrumPost, OccurrenceHistoryEvent } from '../../../core/services/posts/post.service';
 import { LoggedUser } from '../../../core/services/user/user.service';
 import { Subject } from 'rxjs';
 
@@ -63,6 +63,17 @@ describe('PostCard media and gallery layout', () => {
     component = fixture.componentInstance;
     component.post = { ...basePost };
     fixture.detectChanges();
+  });
+
+  it('shows a readable update instead of an internal resolution vote code', () => {
+    fixture.componentRef.setInput('post', { ...basePost, history: [{
+      id: 'vote-event', occurrenceId: basePost.id,
+      eventType: 'RESOLUCAO_VOTADA' as OccurrenceHistoryEvent['eventType'],
+      actorType: 'SYSTEM', occurredAt: basePost.createdAt,
+    }] });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Voto na resolução registrado');
+    expect(fixture.nativeElement.textContent).not.toContain('RESOLUCAO_VOTADA');
   });
 
   it('hides forbidden moderator interactions and preserves comments and reporting', () => {
