@@ -1,4 +1,5 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { isValidCnpj } from '../../../core/validation/cnpj';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -52,10 +53,11 @@ export class LoginPage implements OnInit {
     this.accountType.set(type);
     const controls = this.registerForm.controls;
     controls.birthDate.setValidators(type === 'CITIZEN' ? [Validators.required] : []);
-    controls.agencyCnpj.setValidators(type === 'PUBLIC_AGENCY' ? [Validators.required] : []);
+    controls.agencyCnpj.setValidators(type === 'PUBLIC_AGENCY' ? [Validators.required, control => isValidCnpj(control.value) ? null : { cnpj: true }] : []);
     controls.agencyName.setValidators(type === 'PUBLIC_AGENCY' ? [Validators.required, Validators.minLength(3), Validators.maxLength(160)] : []);
     controls.representativePosition.setValidators(type === 'PUBLIC_AGENCY' ? [Validators.required, Validators.minLength(3), Validators.maxLength(160)] : []);
-    for (const control of [controls.birthDate, controls.agencyCnpj, controls.agencyName, controls.representativePosition]) control.updateValueAndValidity();
+    controls.authorizationReference.setValidators(type === 'PUBLIC_AGENCY' ? [Validators.required, Validators.minLength(20), Validators.maxLength(1000)] : []);
+    for (const control of [controls.birthDate, controls.agencyCnpj, controls.agencyName, controls.representativePosition, controls.authorizationReference]) control.updateValueAndValidity();
   }
   private readonly formBuilder = inject(FormBuilder);
   private readonly userService = inject(UserService);
@@ -94,7 +96,7 @@ export class LoginPage implements OnInit {
   });
 
   readonly registerForm = this.formBuilder.nonNullable.group({
-    agencyCnpj: [''], agencyName: [''], representativePosition: [''],
+    agencyCnpj: [''], agencyName: [''], representativePosition: [''], authorizationReference: [''],
     nickname: ['', [Validators.required, Validators.pattern(/^[a-z0-9._]+$/)]],
     email: ['', [Validators.required, Validators.email]],
     birthDate: ['', Validators.required],
@@ -278,6 +280,7 @@ export class LoginPage implements OnInit {
       agencyCnpj,
       agencyName,
       representativePosition,
+      authorizationReference,
       birthDate,
       ...payload
     } = this.registerForm.getRawValue();
@@ -289,7 +292,7 @@ export class LoginPage implements OnInit {
       ...payload,
       ...(this.accountType() === 'CITIZEN' ? { birthDate } : {}),
     };
-    const agency = { accountType: this.accountType(), ...(this.accountType() === 'PUBLIC_AGENCY' ? { agencyCnpj, agencyName, representativePosition } : {}) };
+    const agency = { accountType: this.accountType(), ...(this.accountType() === 'PUBLIC_AGENCY' ? { agencyCnpj, agencyName, representativePosition, authorizationReference } : {}) };
 
     this.isSubmitting.set(true);
 
@@ -343,7 +346,7 @@ export class LoginPage implements OnInit {
         error: (error: unknown) => {
           this.showAlert(
             'error',
-            'Cadastro nao realizado',
+            'Cadastro não realizado',
             this.getErrorMessage(error, 'Verifique os dados informados e tente novamente.'),
           );
         },
@@ -368,6 +371,7 @@ export class LoginPage implements OnInit {
     if (!control || !control.touched || control.valid) {
       return '';
     }
+    if (control.hasError('cnpj')) return 'Informe um CNPJ válido, numérico ou alfanumérico.';
 
     if (control.hasError('required')) {
       return 'Campo obrigatorio';
@@ -473,7 +477,7 @@ export class LoginPage implements OnInit {
 
   private getErrorMessage(error: unknown, fallback: string): string {
     if (error instanceof Error && error.name === 'TimeoutError') {
-      return 'O servidor demorou para responder. Tente novamente em alguns instantes.';
+      return 'O servidor demorou para responder. Aguarde alguns instantes e tente novamente.';
     }
 
     if (!(error instanceof HttpErrorResponse)) {

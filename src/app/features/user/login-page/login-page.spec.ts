@@ -5,6 +5,7 @@ import { OAuthService } from 'angular-oauth2-oidc';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { AuthApiService } from '../../../core/services/authApi/auth-api.service';
+import { CommunityTermsService } from '../../../core/services/user/community-terms.service';
 import { GoogleAuthService } from '../../../core/services/user/google-auth.service';
 
 import { CityService } from '../../../core/services/city/city.service';
@@ -66,20 +67,49 @@ describe('LoginPage', () => {
     await fixture.whenStable();
   });
 
+  it.each(['CITIZEN', 'PUBLIC_AGENCY'] as const)('shows optional terms and keeps the existing modal acceptance flow for %s', async (type) => {
+    component.chooseAccountType(type);
+    component.mode.set('register');
+    component.registerStep.set(2);
+    await fixture.whenStable();
+    const checkbox = fixture.nativeElement.querySelector('#registration-community-terms') as HTMLInputElement;
+    const terms = TestBed.inject(CommunityTermsService);
+    expect(checkbox.checked).toBe(false);
+    expect(checkbox.required).toBe(false);
+    expect(fixture.nativeElement.querySelector('.community-terms-choice').textContent).toContain('(opcional)');
+    fixture.nativeElement.querySelector('.community-terms-link').click();
+    await fixture.whenStable();
+    expect(terms.prompt()).not.toBeNull();
+    expect(component.acceptedCommunityTerms()).toBe(false);
+    await terms.prompt()!.accept();
+    terms.prompt.set(null);
+    await fixture.whenStable();
+    expect(checkbox.checked).toBe(true);
+    checkbox.click();
+    await fixture.whenStable();
+    expect(terms.prompt()).not.toBeNull();
+    expect(component.acceptedCommunityTerms()).toBe(true);
+    terms.prompt()!.refuse();
+    terms.prompt.set(null);
+    await fixture.whenStable();
+    expect(checkbox.checked).toBe(false);
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it('requires a CNPJ and representation details only for institutional accounts', () => {
+  it('requires a valid CNPJ and representation details only for institutional accounts', () => {
     component.chooseAccountType('PUBLIC_AGENCY');
     expect(component.registerForm.controls.agencyCnpj.invalid).toBe(true);
     component.registerForm.controls.agencyCnpj.setValue('12.ABC.345/01DE-36');
-    expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
+    expect(component.registerForm.controls.agencyCnpj.hasError('cnpj')).toBe(true);
     component.registerForm.controls.agencyCnpj.setValue('12.ABC.345/01DE-35');
     expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
     component.chooseAccountType('CITIZEN');
     component.registerForm.controls.agencyCnpj.setValue('');
     expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
+    expect(component.registerForm.controls.authorizationReference.valid).toBe(true);
   });
 
   it('does not require or send a birth date for institutional accounts', () => {
@@ -97,6 +127,7 @@ describe('LoginPage', () => {
       agencyCnpj: '12.ABC.345/01DE-35',
       agencyName: 'Secretaria Municipal de Serviços',
       representativePosition: 'Diretora',
+      authorizationReference: 'Portaria 123/2026 https://prefeitura.gov.br/atos/123',
     });
 
     component.goToNextRegisterStep();

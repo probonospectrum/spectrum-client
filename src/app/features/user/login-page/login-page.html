@@ -97,8 +97,8 @@
           <p class="account-type__notice"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>{{ 'Use seu e-mail institucional. As permissões serão liberadas após a verificação do órgão e da representação.' | translate }}</span></p>
         }
         <app-input
-          [label]="'Nome de usuario' | translate"
-          [placeholder]="'Seu nome de usuario' | translate"
+          [label]="'Nome de usuário' | translate"
+          [placeholder]="'Seu nome de usuário' | translate"
           autocomplete="username"
           formControlName="nickname"
           [error]="(fieldError('register', 'nickname')) | translate"
@@ -140,9 +140,12 @@
         <app-button type="button" (click)="goToNextRegisterStep()"> {{ 'Proximo' | translate }} </app-button>
       } @else {
         @if (accountType() === 'PUBLIC_AGENCY') {
-          <app-input [label]="'Nome oficial do órgão' | translate" formControlName="agencyName" [error]="fieldError('register', 'agencyName')" />
+          <app-input [label]="'Nome oficial do órgão' | translate" formControlName="agencyName" [placeholder]="'Ex.: Secretaria Municipal de Obras' | translate" [error]="fieldError('register', 'agencyName')" />
           <app-input [label]="'CNPJ do órgão público' | translate" formControlName="agencyCnpj" placeholder="00.000.000/0000-00" [error]="fieldError('register', 'agencyCnpj')" />
-          <app-input [label]="'Cargo ou função do representante' | translate" formControlName="representativePosition" [error]="fieldError('register', 'representativePosition')" />
+          <p>{{ 'Aceitamos CNPJ numérico e alfanumérico. O CNPJ identifica a instituição, mas não comprova a autorização do representante.' | translate }}</p>
+          <app-input [label]="'Cargo ou função do representante' | translate" formControlName="representativePosition" [placeholder]="'Ex.: Coordenador de atendimento' | translate" [error]="fieldError('register', 'representativePosition')" />
+          <app-input [label]="'Ato de autorização (número e fonte oficial)' | translate" formControlName="authorizationReference" [placeholder]="'Portaria, ato de designação ou autorização e endereço da fonte oficial' | translate" [error]="fieldError('register', 'authorizationReference')" />
+          <p>{{ 'Não envie CPF, documentos pessoais ou informações sigilosas neste campo.' | translate }}</p>
         }
         <app-input
           [label]="(accountType() === 'PUBLIC_AGENCY' ? 'Nome completo do representante' : 'Seu nome') | translate"
@@ -171,12 +174,17 @@
           [error]="(fieldError('register', 'cityUser')) | translate"
         />
 
-        <button class="auth-link community-terms-link" type="button" (click)="openCommunityTerms()">
-          Leia os termos e as diretrizes da comunidade e aproveite o Spectrum ao máximo.
-        </button>
-        @if (acceptedCommunityTerms()) {
-          <small role="status">Termos aceitos.</small>
-        }
+        <div class="community-terms-choice">
+          <input id="registration-community-terms" type="checkbox"
+            [checked]="acceptedCommunityTerms()"
+            aria-labelledby="registration-community-terms-label"
+            (click)="$event.preventDefault(); openCommunityTerms()" />
+          <span id="registration-community-terms-label">
+            <label for="registration-community-terms">{{ 'Li e concordo com os' | translate }}&nbsp;</label>
+            <button class="auth-link community-terms-link" type="button" (click)="openCommunityTerms()">{{ 'termos de uso' | translate }}</button>
+            <small>{{ '(opcional)' | translate }}</small>
+          </span>
+        </div>
 
         <div class="auth-actions">
           <button class="auth-link" type="button" (click)="goToPreviousRegisterStep()">
