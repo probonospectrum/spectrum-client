@@ -28,8 +28,10 @@
       <h3>{{ request.agencyRegistration.name }}</h3>
       <p>CNPJ: {{ request.agencyRegistration.cnpj }} · {{ request.name }} · {{ request.email }}</p>
       <p>
-        {{ request.agencyRegistration.position }} ·
-        {{ request.agencyRegistration.authorizationReference }}
+        {{ request.agencyRegistration.position }}
+        @if (request.agencyRegistration.authorizationReference) {
+          · {{ request.agencyRegistration.authorizationReference }}
+        }
       </p>
       <p>
         {{ (request.isVerified ? 'E-mail confirmado' : 'E-mail não confirmado') | translate }} ·

@@ -45,7 +45,7 @@ export interface AgencyRegistration {
   cnpj: string;
   name: string;
   position: string;
-  authorizationReference: string;
+  authorizationReference?: string;
   reviews?: { note: string; date: string }[];
 }
 export interface AgencyStatus {

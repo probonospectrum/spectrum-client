@@ -1,21 +1,30 @@
-<label class="field">
-  <span class="field__label">{{ (label) | translate }}</span>
-  <select
-    class="field__control"
-    [value]="value"
+<div class="field">
+  <span class="field__label">{{ label | translate }}</span>
+  <p-select
+    [ngModel]="value"
+    [ngModelOptions]="{ standalone: true }"
+    (ngModelChange)="updateValue($event)"
+    (onBlur)="markAsTouched()"
+    [options]="options"
+    optionLabel="label"
+    optionValue="value"
+    [ariaLabel]="label | translate"
+    [placeholder]="(loading ? 'Carregando...' : placeholder) | translate"
+    [filter]="true"
+    [appendTo]="appendTo"
+    filterBy="label"
+    [filterPlaceholder]="searchPlaceholder | translate"
+    [ariaFilterLabel]="searchPlaceholder | translate"
+    [emptyFilterMessage]="'Nenhum resultado encontrado' | translate"
+    [resetFilterOnHide]="true"
+    [autofocusFilter]="true"
+    [loading]="loading"
     [disabled]="disabled || loading || isDisabled"
     [class.field__control--invalid]="error"
-    (change)="updateValue($any($event.target).value)"
-    (blur)="markAsTouched()"
-  >
-    <option value="">{{ (loading ? 'Carregando...' : placeholder) | translate }}</option>
-    @for (option of options; track option.value) {
-      <option [value]="option.value">{{ (option.label) | translate }}</option>
-    }
-  </select>
+  />
   <span
     class="field__error"
     [class.field__error--visible]="error"
     aria-live="polite"
-  >{{ (error) | translate }}</span>
-</label>
+  >{{ error | translate }}</span>
+</div>

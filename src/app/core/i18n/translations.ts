@@ -206,6 +206,9 @@ Pessoa|Person|Persona
 Cidade|City|Ciudad
 Publicações|Posts|Publicaciones
 Atualizações da comunidade|Community updates|Actualizaciones de la comunidad
+Buscar estado|Search states|Buscar estado
+Buscar município|Search municipalities|Buscar municipio
+Buscar cidade|Search cities|Buscar ciudad
 Nenhum resultado encontrado|No results found|No se encontraron resultados
 Tente pesquisar por outro termo.|Try searching for another term.|Intenta buscar otro término.
 Ir para o conteúdo|Skip to content|Ir al contenido

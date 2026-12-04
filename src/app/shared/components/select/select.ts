@@ -1,6 +1,8 @@
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { Component, forwardRef, Input } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+import { SelectModule } from 'primeng/select';
 
 export interface SelectOption {
   value: string;
@@ -8,7 +10,7 @@ export interface SelectOption {
 }
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [FormsModule, SelectModule, TranslatePipe],
   selector: 'app-select',
   templateUrl: './select.html',
   styleUrl: './select.scss',
@@ -23,6 +25,8 @@ export interface SelectOption {
 export class SpectrumSelect implements ControlValueAccessor {
   @Input() label = '';
   @Input() placeholder = 'Selecione';
+  @Input() searchPlaceholder = '';
+  @Input() appendTo: 'self' | 'body' = 'self';
   @Input() error = '';
   @Input() loading = false;
   @Input() isDisabled = false;
@@ -50,9 +54,9 @@ export class SpectrumSelect implements ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
-  updateValue(value: string): void {
-    this.value = value;
-    this.onChange(value);
+  updateValue(value: string | null): void {
+    this.value = value ?? '';
+    this.onChange(this.value);
   }
 
   markAsTouched(): void {

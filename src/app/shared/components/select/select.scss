@@ -15,41 +15,21 @@
   font: 750 13px/1.2 var(--spectrum-font);
 }
 
-.field__control {
+p-select {
   width: 100%;
   min-height: 46px;
-  border: 1px solid var(--spectrum-border);
-  border-radius: var(--spectrum-radius-sm);
-  background: var(--spectrum-surface-soft);
-  color: var(--spectrum-text);
-  padding: 0 38px 0 14px;
-  font: 450 14px/1.35 var(--spectrum-font);
-  outline: none;
-  transition:
-    background-color var(--spectrum-transition),
-    border-color var(--spectrum-transition),
-    box-shadow var(--spectrum-transition);
-}
-
-.field__control:hover:not(:disabled) {
-  border-color: var(--spectrum-border-strong);
-}
-
-.field__control:focus {
-  border-color: var(--spectrum-primary-600);
-  background: var(--spectrum-surface);
-  box-shadow: 0 0 0 4px var(--spectrum-focus);
-}
-
-.field__control:disabled {
-  color: var(--spectrum-text-subtle);
-  cursor: not-allowed;
-  background: var(--spectrum-surface-muted);
+  --p-select-background: var(--spectrum-surface);
+  --p-select-disabled-background: var(--spectrum-surface);
+  --p-select-disabled-color: var(--spectrum-text-subtle);
+  --p-select-color: var(--spectrum-text);
+  --p-select-border-color: var(--spectrum-border);
+  --p-select-hover-border-color: var(--spectrum-border-strong);
+  --p-select-focus-border-color: var(--spectrum-primary-600);
+  --p-select-border-radius: var(--spectrum-radius-sm);
 }
 
 .field__control--invalid {
-  border-color: var(--spectrum-error);
-  background: #fff8f7;
+  --p-select-border-color: var(--spectrum-error);
 }
 
 .field__error {
