@@ -12,7 +12,7 @@ export interface LoginRequest {
 export interface CreateUserRequest {
   acceptedTermsVersion?: string;
   accountType?: 'CITIZEN' | 'PUBLIC_AGENCY'; agencyCnpj?: string; agencyName?: string;
-  representativePosition?: string; authorizationReference?: string;
+  representativePosition?: string;
   name: string;
   nickname: string;
   email: string;

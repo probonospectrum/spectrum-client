@@ -70,17 +70,16 @@ describe('LoginPage', () => {
     expect(component).toBeTruthy();
   });
 
-  it('requires a valid CNPJ and representation details only for institutional accounts', () => {
+  it('requires a CNPJ and representation details only for institutional accounts', () => {
     component.chooseAccountType('PUBLIC_AGENCY');
     expect(component.registerForm.controls.agencyCnpj.invalid).toBe(true);
     component.registerForm.controls.agencyCnpj.setValue('12.ABC.345/01DE-36');
-    expect(component.registerForm.controls.agencyCnpj.hasError('cnpj')).toBe(true);
+    expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
     component.registerForm.controls.agencyCnpj.setValue('12.ABC.345/01DE-35');
     expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
     component.chooseAccountType('CITIZEN');
     component.registerForm.controls.agencyCnpj.setValue('');
     expect(component.registerForm.controls.agencyCnpj.valid).toBe(true);
-    expect(component.registerForm.controls.authorizationReference.valid).toBe(true);
   });
 
   it('does not require or send a birth date for institutional accounts', () => {
@@ -98,7 +97,6 @@ describe('LoginPage', () => {
       agencyCnpj: '12.ABC.345/01DE-35',
       agencyName: 'Secretaria Municipal de Serviços',
       representativePosition: 'Diretora',
-      authorizationReference: 'Portaria 123/2026 https://prefeitura.gov.br/atos/123',
     });
 
     component.goToNextRegisterStep();

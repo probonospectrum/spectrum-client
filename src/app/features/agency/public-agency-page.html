@@ -22,10 +22,12 @@
           <p>CNPJ: {{ registration.cnpj }}</p>
           <strong>{{ label(registration.status, account.isVerified) | translate }}</strong>
           <p>{{ 'Cargo ou função do representante' | translate }}: {{ registration.position }}</p>
-          <p>
-            {{ 'Referência pública de autorização' | translate }}:
-            {{ registration.authorizationReference }}
-          </p>
+          @if (registration.authorizationReference) {
+            <p>
+              {{ 'Referência pública de autorização' | translate }}:
+              {{ registration.authorizationReference }}
+            </p>
+          }
           @if (account.isVerified) {
             <p role="status">{{ 'E-mail do responsável validado com sucesso.' | translate }}</p>
           } @else {
